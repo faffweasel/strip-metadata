@@ -40,9 +40,10 @@
   "scripts": {
     "build": "tsup",
     "test": "vitest run",
-    "check": "npx biome check --write ."
+    "check": "biome check src/"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.4.10",
     "tsup": "^8.5.1",
     "typescript": "^6.0.2",
     "vitest": "^4.1.2"

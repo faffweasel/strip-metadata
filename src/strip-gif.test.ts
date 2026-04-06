@@ -11,8 +11,10 @@ function buildGif89a(extensions: Uint8Array[] = []): Uint8Array {
   // Logical Screen Descriptor: 1x1, no GCT
   parts.push(
     new Uint8Array([
-      0x01, 0x00, // width = 1
-      0x01, 0x00, // height = 1
+      0x01,
+      0x00, // width = 1
+      0x01,
+      0x00, // height = 1
       0x00, // packed: no GCT
       0x00, // bg color index
       0x00, // pixel aspect ratio
@@ -26,10 +28,14 @@ function buildGif89a(extensions: Uint8Array[] = []): Uint8Array {
   parts.push(
     new Uint8Array([
       0x2c, // image separator
-      0x00, 0x00, // left
-      0x00, 0x00, // top
-      0x01, 0x00, // width = 1
-      0x01, 0x00, // height = 1
+      0x00,
+      0x00, // left
+      0x00,
+      0x00, // top
+      0x01,
+      0x00, // width = 1
+      0x01,
+      0x00, // height = 1
       0x00, // packed: no LCT
     ])
   );
@@ -88,10 +94,34 @@ describe('stripGif', () => {
   it('passes through a GIF87a unchanged', () => {
     // GIF87a header + minimal LSD + image + trailer
     const gif87a = new Uint8Array([
-      0x47, 0x49, 0x46, 0x38, 0x37, 0x61, // GIF87a
-      0x01, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, // LSD
-      0x2c, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x01, 0x00, 0x00, // image descriptor
-      0x02, 0x02, 0x4c, 0x01, 0x00, // LZW data
+      0x47,
+      0x49,
+      0x46,
+      0x38,
+      0x37,
+      0x61, // GIF87a
+      0x01,
+      0x00,
+      0x01,
+      0x00,
+      0x00,
+      0x00,
+      0x00, // LSD
+      0x2c,
+      0x00,
+      0x00,
+      0x00,
+      0x00,
+      0x01,
+      0x00,
+      0x01,
+      0x00,
+      0x00, // image descriptor
+      0x02,
+      0x02,
+      0x4c,
+      0x01,
+      0x00, // LZW data
       0x3b, // trailer
     ]);
     const result = stripGif(gif87a.buffer);

@@ -6,7 +6,9 @@
     "enabled": true,
     "rules": {
       "recommended": true,
-      "suspicious": { "noExplicitAny": "warn" }
+      "correctness": { "useExhaustiveDependencies": "warn" },
+      "suspicious": { "noExplicitAny": "warn" },
+      "complexity": { "noImportantStyles": "off" }
     }
   },
   "formatter": {
